@@ -1,0 +1,654 @@
+% =====================================================================
+% Information Systems - Semester Project - Final Report Template
+% Topic: DVD / Video Game Rental System ("video club")
+% Compile with: pdflatex (run twice for the table of contents)
+% Replace every \todo{...} and every [PLACEHOLDER] with your own content.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont=bf}
+
+% ---- Helper macros ---------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\projecttitle}{Besa and Viesa -- Rental Management System}
+\newcommand{\figplaceholder}[2]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{2.5cm}\todo{#1}\vspace{2.5cm}}}
+    \caption{#2}
+  \end{figure}}
+
+% ---- Header / footer -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\projecttitle}
+\rhead{\small Information Systems}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Code listing style ----------------------------------------------
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,
+        columns=fullflexible,keepspaces=true}
+
+\begin{document}
+
+% =====================================================================
+% COVER PAGE
+% =====================================================================
+\begin{titlepage}
+  \centering
+  {\large University of Western Macedonia\\
+   Department of Informatics\par}
+  \vspace{0.5cm}
+  {\large Information Systems -- 7th Semester\par}
+  \vspace{2.5cm}
+  {\Huge\bfseries \projecttitle\par}
+  \vspace{0.8cm}
+  {\Large Semester Project: Analysis, Modelling, Design and\\
+   Implementation of an Information System\par}
+  \vspace{2cm}
+
+  \begin{tabular}{ccc}
+    \toprule
+    \textbf{Name} & \textbf{Student ID} & \textbf{Main role}\\
+    \midrule
+    Petros Papakonstantinou & 5082 & Project manager / [analyst, designer, developer]\\
+    Giorgos Chatzigiorgos & 5152 & [Analyst, designer, developer]\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{2cm}
+  \begin{tabular}{@{}ll@{}}
+    Figma file: & \url{[link]}\\
+    Interactive prototype: & \url{[link]}\\
+    Repository / code: & \url{[link]}\\
+  \end{tabular}
+
+  \vfill
+  {\large [Month Year]\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+% =====================================================================
+% 0. INTRODUCTION
+% =====================================================================
+\section*{Introduction and Team Organisation}
+\addcontentsline{toc}{section}{Introduction and Team Organisation}
+
+\todo{2--3 sentences: what the system is and who it is for.}
+
+\subsection*{Scope by team size}
+Team of 2: 7--8 use cases, 2 BPMN processes (AS-IS and TO-BE each), 7--8 prototype screens.
+
+
+% =====================================================================
+% PART 1 - REQUIREMENTS ANALYSIS
+% =====================================================================
+\section{Part 1 -- Requirements Analysis}
+
+\subsection{Organisation, Problem and Stakeholders}
+\subsubsection{The organisation}
+Besa and Viesa is a fictional independent video club that rents DVDs and console games.
+The shop holds about 2,500 titles in roughly 4,000 physical copies and has about 600 registered members. 
+It is staffed by the owner and two part-time clerks and is open every day of the week. Prices and loan periods 
+depend on the media type (DVD or game) and on whether a title is a new release or part of the catalogue.\\
+
+Today the shop runs on paper. Each member has a handwritten card listing the copies they have borrowed, 
+and the clerk finds out whether a title is in stock by checking the shelf or phoning the member who might have it. 
+The same card is used to work out late fees by hand when an item comes back.
+
+\subsubsection{The problem}
+
+\begin{enumerate}
+
+  \item \textbf{no stock visibility:} customers and clerks cannot tell whether a title is available without checking the shelf, 
+    so customers travel to the shop for titles that are already out.
+  \item \textbf{slow and error-prone checkout:} finding a member's card and writing the loan by hand takes time, and entries are 
+    sometimes incomplete or illegible.
+  \item \textbf{disputed late fees:} fees are calculated mentally and the rules are applied inconsistently between clerks, which 
+    leads to arguments.
+  \item \textbf{overdue and lost items go unnoticed:} there is no list of overdue loans, so late returns are found only when a clerk 
+    happens to remember them.
+  \item \textbf{no eligibility check:} clerks may lend to members with unpaid fees or too many open loans because the card does not 
+    show this clearly.
+  \item \textbf{no overview for the owner:} the owner cannot easily see which titles are rented most or how much revenue comes 
+    from fees.
+
+\end{enumerate}
+
+\subsubsection{Stakeholders}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Role / interest} & \textbf{Influence on the system}\\
+\midrule
+Customer (member) & Wants to find titles quickly, know what is available, rent without delay and see due dates and fees clearly. & Medium: their acceptance decides whether the system is used.\\
+Store clerk & Wants fast checkout and return, fewer mistakes and clear rules for fees and eligibility. & High: main daily user, so the staff screens depend on them.\\
+Owner / manager & Wants fewer lost items and fee disputes, up-to-date stock information and basic reports. Pays for the system. & High: decides scope, budget and business rules (prices, periods, fees).\\
+\bottomrule
+\end{tabularx}
+\caption{Stakeholder list}
+\end{table}
+
+\subsection{Sources of Requirements}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Source} & \textbf{Description} & \textbf{Requirements derived}\\
+\midrule
+Similar systems & \todo{} Comparison of existing rental and lending systems (e.g. library lending software, rental-shop applications) to see which functions they offer & FR-01, 02, 06, 08, 13\\
+Public information &\todo{} Publicly available rental policies of video and game rental shops on loan periods, late fees and membership rules. & FR-05, 07, 09\\
+Own experience & \todo{}Our experience as customers of libraries, rental services and similar shops, and the assumed shop scenario above. & FR-03, 04, 10, 11, 12, 14 to 19\\
+\bottomrule
+\end{tabularx}
+\caption{Requirement sources}
+\end{table}
+
+\subsection{Functional Requirements}
+\begin{longtable}{@{}p{1.3cm} p{7.5cm} p{1.8cm} p{3cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{MoSCoW} & \textbf{Source}\\
+\midrule
+\endhead
+FR-01 & The system shall allow searching the catalogue by title, genre and media type and show availability. & Must & SS\\
+FR-02 & The system shall show, for each title, the number of available copies and the expected return date of copies that are out. & Must & SS\\
+FR-03 & The system shall allow a clerk to register a new member with name, phone number and email address. & Must & OE\\
+FR-04 & The system shall allow a clerk to edit member details and to suspend or reactivate a membership. & Must & OE\\
+FR-05 & The system shall check, before every checkout, whether the member is eligible to borrow according to the loan eligibility rules. & Must & PI\\
+FR-06 & The system shall allow a clerk to check out an available copy to a member and record the loan date and due date. & Must & SS\\
+FR-07 & The system shall determine the rental price and loan period from the media type, the release status and the membership tier. & Must & PI\\
+FR-08 & The system shall allow a clerk to record the return of a copy and make the copy available again. & Must & SS\\
+FR-09 & The system shall calculate the late fee at return from the number of days overdue and the media type. & Must & PI\\
+FR-10 & The system shall record the payment of a fee and mark it as paid. & Must & OE\\
+FR-11 & The system shall allow a clerk to add and edit titles and their copies. & Must & OE\\
+FR-12 & The system shall allow a clerk to retire a copy that is lost or damaged. & Should & OE\\
+FR-13 & The system shall allow a clerk to list all overdue loans. & Should & SS\\
+FR-14 & The system shall allow a customer to reserve a title that has no available copy. & Should & OE\\
+FR-15 & The system shall allow a customer to view their current loans, due dates and unpaid fees. & Should & OE\\
+FR-16 & The system shall require a customer to log in before using the customer functions. & Should & OE\\
+FR-17 & The system shall require staff to log in and limit management functions to the manager role. & Must & OE\\
+FR-18 & The system shall show the manager a report of the most rented titles and the fee revenue for a chosen period. & Could & OE\\
+FR-19 & The system shall alert the clerk when a reserved title is returned. & Could & OE\\
+FR-20 & The system shall allow customers to pay fees online. & Won't & n/a \\
+\bottomrule
+\caption{Functional requirements}
+\end{longtable}
+
+\subsection{Non-Functional Requirements}
+Every non-functional requirement must be measurable.
+
+\begin{longtable}{@{}p{1.3cm} p{4.5cm} p{4cm} p{1.8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Measure} & \textbf{MoSCoW}\\
+\midrule
+\endhead
+NFR-01 & Search response time & Results within 2 s for 95\% of searches with 5,000 titles & Must\\
+NFR-02 & Checkout usability & A clerk who has had 10 minutes of training completes a checkout in at most 60 seconds, in each of 5 test attempts. & \todo{}\\
+NFR-03 & Fee accuracy & The late fee and rental price match the decision tables in 100\% of the test cases.& \todo{}\\
+NFR-04 & Data integrity& A copy is never part of two open loans at the same time, in all test scenarios.& \todo{}\\
+NFR-05 & Access control & 100\% of staff screens require login, and passwords are stored hashed, not as plain text.& \todo{}\\
+NFR-06 & Availability & The system is available during opening hours (09:00 to 21:00) for at least 99\% of the time in a month. & \todo{}\\
+NFR-07 & Capacity & The system supports 5,000 titles, 8,000 copies, 1,000 members and 20,000 stored loans with a slowdown of at most 10\%. & \todo{}\\
+NFR-08 & Backup and recovery & Data is backed up daily and can be restored within 1 hour.& \todo{}\\
+NFR-09 & Browser support & The interface works in the current versions of Chrome and Firefox and on screens 360 px wide or more.& \todo{}\\
+\bottomrule
+\caption{Non-functional requirements}
+\end{longtable}
+
+\subsection{Use Case Diagram}
+\figplaceholder{Insert use case diagram exported from draw.io}{Use case diagram}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+\textbf{ID} & \textbf{Use case} & \textbf{Actor(s)} & \textbf{MoSCoW}\\
+\midrule
+UC-01 & Search catalogue and check availability & Customer, Clerk & Must\\
+UC-02 & Register and manage members & Clerk & Must\\
+UC-03 & Check out an item & Clerk & Must\\
+UC-04 & Return an item and calculate late fee & Clerk & Must\\
+UC-05 & Manage titles and copies & Clerk, Manager & Must\\
+UC-06 & Reserve a title that is currently out & Customer & Should\\
+UC-07 & View own loans and due dates & Customer & Should\\
+UC-08 & Manager report & Manager & Could\\
+\bottomrule
+\end{tabularx}
+\caption{Use case list (adjust to your final choice)}
+\end{table}
+
+\subsection{Use Case Descriptions}
+Provide a full description for each of the most important use cases. Copy the block below for each one.
+
+\subsubsection{UC-03: Check out an item}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & \todo{}\\
+Goal & \todo{}\\
+Preconditions & \todo{}\\
+Trigger & \todo{}\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & \todo{FR-IDs}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{User Stories and Acceptance Criteria}
+\begin{longtable}{@{}p{1.3cm} p{5cm} p{6.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{User story} & \textbf{Acceptance criteria}\\
+\midrule
+\endhead
+US-01 & As a clerk, I want to check out a DVD to a member so that the loan and due date are recorded. &
+  \textbf{Given} a member in good standing and an available copy, \textbf{when} I confirm the checkout, \textbf{then} the loan is saved with the correct due date and the copy becomes unavailable.\\
+US-02 & \todo{} & \todo{Given / When / Then}\\
+\bottomrule
+\caption{User stories}
+\end{longtable}
+
+% =====================================================================
+% PART 2 - MODELLING
+% =====================================================================
+\newpage
+\section{Part 2 -- Modelling}
+
+\subsection{BPMN Process 1: Renting an Item}
+\subsubsection{AS-IS (current process)}
+\figplaceholder{Insert AS-IS BPMN diagram with problems highlighted}{Process 1, AS-IS}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Problem ID} & \textbf{Description and where it appears in the diagram}\\
+\midrule
+P1 & \todo{}\\
+P2 & \todo{}\\
+\bottomrule
+\end{tabularx}
+\caption{Problems identified in the AS-IS rental process}
+\end{table}
+
+\subsubsection{TO-BE (new process)}
+\figplaceholder{Insert TO-BE BPMN diagram}{Process 1, TO-BE}
+
+\textbf{What changes and which problem it solves:}
+\begin{itemize}[noitemsep]
+  \item \todo{Change 1 $\rightarrow$ solves P1}
+  \item \todo{Change 2 $\rightarrow$ solves P2}
+\end{itemize}
+
+\subsection{BPMN Process 2: Returning an Item}
+\subsubsection{AS-IS}
+\figplaceholder{Insert AS-IS BPMN diagram}{Process 2, AS-IS}
+\subsubsection{TO-BE}
+\figplaceholder{Insert TO-BE BPMN diagram}{Process 2, TO-BE}
+\todo{List the changes and the problems they solve.}
+
+\subsection{Context Diagram}
+\figplaceholder{Insert context diagram}{Context diagram}
+
+\subsection{DFD Level 0}
+\figplaceholder{Insert DFD level 0}{Data flow diagram, level 0}
+
+\subsubsection{Balancing check}
+Every flow on the context diagram must appear in DFD level 0, and vice versa.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Flow} & \textbf{In context diagram} & \textbf{In DFD 0} & \textbf{Notes}\\
+\midrule
+\todo{} & Yes/No & Yes/No & \\
+\bottomrule
+\end{tabularx}
+\caption{Balance between context diagram and DFD 0}
+\end{table}
+
+\subsection{Process Logic}
+\subsubsection{Decision table: [Name, e.g.\ Loan eligibility]}
+\textbf{Full decision table} (all condition combinations):
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+ & R1 & R2 & R3 & R4 & R5 & R6 & R7 & R8\\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Conditions}}\\
+Member active? & Y & Y & Y & Y & N & N & N & N\\
+Unpaid fees? & Y & Y & N & N & Y & Y & N & N\\
+Loans $<$ limit? & Y & N & Y & N & Y & N & Y & N\\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Actions}}\\
+Allow loan & & & X & & & & & \\
+Reject: unpaid fees & X & X & & & & & & \\
+\todo{\ldots} & & & & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Full decision table (example layout; replace with your rules)}
+\end{table}
+
+\textbf{Simplified decision table} (after merging rules with the same action, using ``--'' for irrelevant conditions):
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+ & R1 & R2 & R3 & R4\\
+\midrule
+Member active? & N & Y & Y & Y\\
+Unpaid fees? & -- & Y & N & N\\
+Loans $<$ limit? & -- & -- & N & Y\\
+\midrule
+Allow loan & & & & X\\
+Reject & X & X & X & \\
+\bottomrule
+\end{tabular}
+\caption{Simplified decision table}
+\end{table}
+
+\subsubsection{Same logic as structured language}
+\begin{lstlisting}
+IF member is not active
+    REJECT loan (reason: inactive membership)
+ELSE IF member has unpaid fees
+    REJECT loan (reason: unpaid fees)
+ELSE IF member's current loans >= limit
+    REJECT loan (reason: loan limit reached)
+ELSE
+    APPROVE loan
+END IF
+\end{lstlisting}
+
+\subsubsection{Same logic as a decision tree}
+\figplaceholder{Insert decision tree (draw.io)}{Decision tree for loan eligibility}
+
+\subsubsection{Additional decision tables (optional)}
+\todo{Rental price and period (media type $\times$ new release/catalogue $\times$ tier); late fee (days overdue $\times$ media type, with cap).}
+
+% =====================================================================
+% PART 3 - DESIGN AND PROJECT MANAGEMENT
+% =====================================================================
+\newpage
+\section{Part 3 -- Design and Project Management}
+
+\subsection{Interface Design (Figma)}
+Figma file: \url{[link]}\quad Interactive prototype: \url{[link]}
+
+\subsubsection{Wireframes}
+\figplaceholder{Screen 1: [name]}{Wireframe -- Screen 1}
+\figplaceholder{Screen 2: [name]}{Wireframe -- Screen 2}
+\todo{One figure per screen (7--8 for a team of 2).}
+
+\subsubsection{User flow}
+\todo{Describe the flow that the clickable prototype connects, e.g.\ Search $\rightarrow$ Select member $\rightarrow$ Checkout $\rightarrow$ Receipt.}
+
+\subsubsection{Usability justification}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Screen} & \textbf{Usability rule} & \textbf{How the design applies it}\\
+\midrule
+\todo{} & \todo{e.g.\ visibility of system status} & \todo{}\\
+\todo{} & \todo{e.g.\ error prevention} & \todo{}\\
+\bottomrule
+\end{tabularx}
+\caption{Design decisions justified by usability rules}
+\end{table}
+
+\subsection{Data Catalogue}
+Entities and main fields (not normalised).
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Entity} & \textbf{Main fields}\\
+\midrule
+Member & member\_id, name, phone, email, tier, status, join\_date\\
+Title & title\_id, name, media\_type, genre, release\_date, is\_new\_release\\
+Copy & copy\_id, title\_id, condition, status\\
+Loan & loan\_id, member\_id, copy\_id, loan\_date, due\_date, return\_date\\
+Fee & fee\_id, loan\_id, amount, paid\\
+\todo{Reservation, Staff, \ldots} & \todo{}\\
+\bottomrule
+\end{tabularx}
+\caption{Data catalogue (example; adapt to your design)}
+\end{table}
+
+\subsection{Feasibility Analysis}
+\subsubsection{Economic feasibility}
+\textbf{Assumptions and sources} (every figure needs a source or a justified estimate):
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+\textbf{Item} & \textbf{Amount (EUR)} & \textbf{Source / justification}\\
+\midrule
+Development cost & \todo{} & \todo{}\\
+Hardware / hosting & \todo{} & \todo{}\\
+Annual maintenance & \todo{} & \todo{}\\
+Annual savings / extra revenue & \todo{} & \todo{}\\
+Discount rate & \todo{\%} & \todo{}\\
+\bottomrule
+\end{tabularx}
+\caption{Cost and benefit assumptions}
+\end{table}
+
+\textbf{Cash flows, NPV, ROI and break-even:}
+\begin{align*}
+\text{NPV} &= \sum_{t=0}^{n}\frac{B_t - C_t}{(1+r)^t} = \todo{value}\\
+\text{ROI} &= \frac{\text{total benefits} - \text{total costs}}{\text{total costs}} = \todo{value}\\
+\text{Break-even} &= \todo{year / month}
+\end{align*}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Year} & \textbf{Costs} & \textbf{Benefits} & \textbf{Net} & \textbf{Cumulative}\\
+\midrule
+0 & & & & \\
+1 & & & & \\
+2 & & & & \\
+3 & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Cash flow table}
+\end{table}
+
+\subsubsection{Technical feasibility}
+\todo{Chosen technology, team skills, risks, alternatives.}
+
+\subsubsection{Operational feasibility}
+\todo{Will staff and customers accept and use the system? Training, change of habits.}
+
+\subsection{Work Breakdown Structure (WBS)}
+\figplaceholder{Insert WBS diagram}{Work breakdown structure}
+
+\subsection{Gantt Chart}
+\figplaceholder{Insert Gantt chart}{Gantt chart}
+
+\subsection{PERT Network and Critical Path}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}l l l r r r r r r@{}}
+\toprule
+\textbf{ID} & \textbf{Task} & \textbf{Pred.} & \textbf{Dur.} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack}\\
+\midrule
+A & \todo{} & -- & & & & & & \\
+B & \todo{} & A & & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Task table with forward and backward pass}
+\end{table}
+
+\figplaceholder{Insert PERT network with the critical path highlighted}{PERT network}
+
+\textbf{Critical path:} \todo{e.g.\ A $\rightarrow$ B $\rightarrow$ D $\rightarrow$ F}\quad
+\textbf{Total duration:} \todo{weeks}\\
+\textbf{Task with the largest slack:} \todo{task and value}
+
+\subsection{Risk Register}
+At least four risks with a response strategy.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X c c l X@{}}
+\toprule
+\textbf{ID} & \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Strategy} & \textbf{Response}\\
+\midrule
+R1 & \todo{} & & & Avoid/Mitigate/Transfer/Accept & \todo{}\\
+R2 & \todo{} & & & & \\
+R3 & \todo{} & & & & \\
+R4 & \todo{} & & & & \\
+\bottomrule
+\end{tabularx}
+\caption{Risk register}
+\end{table}
+
+% =====================================================================
+% PART 4 - IMPLEMENTATION
+% =====================================================================
+\newpage
+\section{Part 4 -- Implementation}
+
+\subsection{Overview of the System}
+\todo{Technology used (code or low-code), architecture in a few sentences, how it follows the Figma design.}
+
+\subsubsection{Running the system}
+\begin{lstlisting}
+# Installation and run instructions
+1. ...
+2. ...
+\end{lstlisting}
+
+\subsubsection{Where the decision table lives in the code}
+\todo{File and function that implement the decision table. You will be asked to change a rule live.}
+
+\subsection{Test Plan}
+Test cases derive from the acceptance criteria of the user stories.
+
+\begin{longtable}{@{}l l p{4cm} p{3cm} l@{}}
+\toprule
+\textbf{Test ID} & \textbf{User story} & \textbf{Steps} & \textbf{Expected result} & \textbf{Result}\\
+\midrule
+\endhead
+T-01 & US-01 & \todo{} & \todo{} & Pass / Fail\\
+T-02 & US-01 & \todo{} & \todo{} & \\
+\bottomrule
+\caption{Test cases and results}
+\end{longtable}
+
+\subsection{Deployment Strategy}
+Proposed strategy (direct, parallel, pilot or phased): \todo{choice}
+
+\textbf{Justification:} \todo{Why this one fits a video club? Consider risk, cost, staff training and the existing paper records.}
+
+\subsection{User Manual (2--3 pages)}
+\todo{Short guide with screenshots for the main tasks: search, check out, return, register member.}
+
+\subsection{Traceability Matrix}
+Every Must requirement must be traceable to a use case, a screen and a test case.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l l l l@{}}
+\toprule
+\textbf{Requirement} & \textbf{Use case} & \textbf{User story} & \textbf{Screen} & \textbf{Test case}\\
+\midrule
+FR-01 & UC-01 & US-01 & \todo{} & T-01\\
+FR-02 & \todo{} & \todo{} & \todo{} & \todo{}\\
+\bottomrule
+\end{tabularx}
+\caption{Traceability matrix}
+\end{table}
+
+% =====================================================================
+% DOCUMENTATION OF THE PROCESS
+% =====================================================================
+\newpage
+\section{Documentation of the Process}
+
+\subsection{Project Diary}
+One entry per week: what was done, who did it, decisions taken and why (4--5 lines).
+
+\begin{longtable}{@{}l p{2cm} p{4cm} p{5cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Who} & \textbf{What was done} & \textbf{Decisions and reasons}\\
+\midrule
+\endhead
+1 & \todo{} & \todo{} & \todo{}\\
+2 & & & \\
+\bottomrule
+\caption{Project diary}
+\end{longtable}
+
+\subsection{Version History}
+Repository: \url{[link]}\quad Draw.io source files are included in the ZIP (\texttt{.drawio}).
+
+\subsection{AI Usage Log}
+One row per substantial use. The last column is the most important: it shows that you judged the answer.
+
+\begin{longtable}{@{}p{1.8cm} p{3.5cm} p{3.2cm} p{4.3cm}@{}}
+\toprule
+\textbf{Tool} & \textbf{What we asked} & \textbf{What we kept} & \textbf{What we rejected or corrected, and why}\\
+\midrule
+\endhead
+Claude & Brainstormed use cases for a video rental system & Initial list of 8 use cases as a starting point & \todo{e.g.\ rejected Manager report as Must because it is out of scope for Π4}\\
+\todo{tool} & \todo{} & \todo{} & \todo{}\\
+\bottomrule
+\caption{AI usage log}
+\end{longtable}
+
+% =====================================================================
+% SUBMISSION CHECKLIST (delete before submitting)
+% =====================================================================
+% ZIP name: PS_Project_AM1_AM2.zip, containing:
+%  [ ] Final report PDF (cover page + Parts 1-4)
+%  [ ] Source diagram files (.drawio)
+%  [ ] Link to the Figma file and prototype
+%  [ ] Code or prototype link, with run instructions
+%  [ ] Project diary and AI usage log
+% Before the live check: every member can explain every part.
+
+\end{document}
