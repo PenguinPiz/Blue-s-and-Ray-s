@@ -32,7 +32,7 @@
 
 % ---- Helper macros ---------------------------------------------------
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\projecttitle}{Besa and Viesa -- Rental Management System}
+\newcommand{\projecttitle}{Blue's and Ray's -- Rental Management System}
 \newcommand{\figplaceholder}[2]{%
   \begin{figure}[H]
     \centering
@@ -223,14 +223,14 @@ Every non-functional requirement must be measurable.
 \midrule
 \endhead
 NFR-01 & Search response time & Results within 2 s for 95\% of searches with 5,000 titles & Must\\
-NFR-02 & Checkout usability & A clerk who has had 10 minutes of training completes a checkout in at most 60 seconds, in each of 5 test attempts. & \todo{}\\
-NFR-03 & Fee accuracy & The late fee and rental price match the decision tables in 100\% of the test cases.& \todo{}\\
-NFR-04 & Data integrity& A copy is never part of two open loans at the same time, in all test scenarios.& \todo{}\\
-NFR-05 & Access control & 100\% of staff screens require login, and passwords are stored hashed, not as plain text.& \todo{}\\
-NFR-06 & Availability & The system is available during opening hours (09:00 to 21:00) for at least 99\% of the time in a month. & \todo{}\\
-NFR-07 & Capacity & The system supports 5,000 titles, 8,000 copies, 1,000 members and 20,000 stored loans with a slowdown of at most 10\%. & \todo{}\\
-NFR-08 & Backup and recovery & Data is backed up daily and can be restored within 1 hour.& \todo{}\\
-NFR-09 & Browser support & The interface works in the current versions of Chrome and Firefox and on screens 360 px wide or more.& \todo{}\\
+NFR-02 & Checkout usability & A clerk who has had 10 minutes of training completes a checkout in at most 60 seconds, in each of 5 test attempts. & Must\\
+NFR-03 & Fee accuracy & The late fee and rental price match the decision tables in 100\% of the test cases.& Must\\
+NFR-04 & Data integrity& A copy is never part of two open loans at the same time, in all test scenarios.& Must\\
+NFR-05 & Access control & 100\% of staff screens require login, and passwords are stored hashed, not as plain text.& Must\\
+NFR-06 & Availability & The system is available during opening hours (09:00 to 21:00) for at least 99\% of the time in a month. & Must\\
+NFR-07 & Capacity & The system supports 5,000 titles, 8,000 copies, 1,000 members and 20,000 stored loans with a slowdown of at most 10\%. & Should\\
+NFR-08 & Backup and recovery & Data is backed up daily and can be restored within 1 hour.& Should\\
+NFR-09 & Browser support & The interface works in the current versions of Chrome and Firefox and on screens 360 px wide or more.& Won't\\
 \bottomrule
 \caption{Non-functional requirements}
 \end{longtable}
@@ -258,14 +258,139 @@ UC-08 & Manager report & Manager & Could\\
 \end{table}
 
 \subsection{Use Case Descriptions}
-Provide a full description for each of the most important use cases. Copy the block below for each one.
+
+\subsubsection{UC-01: Search catalogue and check availability}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Customer, Clerk\\
+Goal & Provide information about selected products\\
+Preconditions & \todo{}\\
+Trigger & Customer engaged Clerk\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & FR-01, FR-02, NFR-01\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-02: Register and manage members}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Clerk\\
+Goal & Enroll new Member to the system or manage them\\
+Preconditions & \todo{}\\
+Trigger & Customer wants to register as a new member or request edit of his information\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & FR-03, FR-04\\
+\bottomrule
+\end{tabularx}
 
 \subsubsection{UC-03: Check out an item}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
 \textbf{Field} & \textbf{Description}\\
 \midrule
-Actor(s) & \todo{}\\
+Actor(s) & Clerk\\
+Goal & Check out an item of the store\\
+Preconditions & \todo{}\\
+Trigger & Customer wants to obtain an item or items\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & FR-05, FR-06, FR-07\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-04: Return an item and calculate fee}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Clerk\\
+Goal & title\\
+Preconditions & \todo{}\\
+Trigger & Customer wants to return an item\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & FR-08, FR-09\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-05: Manage titles and copies}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Clerk, Manager\\
+Goal & \todo{}\\
+Preconditions & \todo{}\\
+Trigger & \todo{}\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & \todo{FR-IDs}\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-06: Reserve a title that is currently out}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Customer\\
+Goal & \todo{}\\
+Preconditions & \todo{}\\
+Trigger & \todo{}\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & \todo{FR-IDs}\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-07: View own loans and due dates}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Customer\\
+Goal & \todo{}\\
+Preconditions & \todo{}\\
+Trigger & \todo{}\\
+Main flow & \todo{numbered steps}\\
+Alternative flows & \todo{}\\
+Exceptions & \todo{e.g.\ member has unpaid fees}\\
+Postconditions & \todo{}\\
+Business rules & \todo{reference the decision table}\\
+Related requirements & \todo{FR-IDs}\\
+\bottomrule
+\end{tabularx}
+
+\subsubsection{UC-08: Manager report}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Description}\\
+\midrule
+Actor(s) & Manager\\
 Goal & \todo{}\\
 Preconditions & \todo{}\\
 Trigger & \todo{}\\
