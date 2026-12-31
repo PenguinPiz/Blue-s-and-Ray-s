@@ -236,7 +236,12 @@ NFR-09 & Browser support & The interface works in the current versions of Chrome
 \end{longtable}
 
 \subsection{Use Case Diagram}
-\figplaceholder{Insert use case diagram exported from draw.io}{Use case diagram}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{UseCase.drawio.png}
+  \caption{Use case diagram}
+\end{figure}
 
 \begin{table}[H]
 \centering
@@ -254,7 +259,7 @@ UC-07 & View own loans and due dates & Customer & Should\\
 UC-08 & Manager report & Manager & Could\\
 \bottomrule
 \end{tabularx}
-\caption{Use case list (adjust to your final choice)}
+\caption{Use case list}
 \end{table}
 
 \subsection{Use Case Descriptions}
@@ -266,13 +271,12 @@ UC-08 & Manager report & Manager & Could\\
 \midrule
 Actor(s) & Customer, Clerk\\
 Goal & Provide information about selected products\\
-Preconditions & \todo{}\\
-Trigger & Customer engaged Clerk\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
+Preconditions & The actor is logged in\\
+Trigger & Someone is looking for a title\\
+Main flow & 1. Actor enters a title, genre or media type. 2. System lists matching titles. 3. Actor selects one. 4. System shows the number of available copies.\\
+Alternative flows & If no copy is available, show the expected return date. If nothing matches, show a message and allow a new search.\\
+Exceptions & Member has unpaid fees\\
+Postconditions & No data changes.\\
 Related requirements & FR-01, FR-02, NFR-01\\
 \bottomrule
 \end{tabularx}
@@ -284,13 +288,12 @@ Related requirements & FR-01, FR-02, NFR-01\\
 \midrule
 Actor(s) & Clerk\\
 Goal & Enroll new Member to the system or manage them\\
-Preconditions & \todo{}\\
-Trigger & Customer wants to register as a new member or request edit of his information\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
+Preconditions & Clerk is logged in\\
+Trigger & A customer wants to join or change their details.\\
+Main flow & 1. Clerk enters name, phone and email. 2. System validates them. 3. System saves the member as active.\\
+Alternative flows & Clerk edits, suspends or reactivates an existing member.\\
+Exceptions & Missing data or an existing email is rejected.\\
+Postconditions & The member record is up to date.\\
 Related requirements & FR-03, FR-04\\
 \bottomrule
 \end{tabularx}
@@ -302,13 +305,11 @@ Related requirements & FR-03, FR-04\\
 \midrule
 Actor(s) & Clerk\\
 Goal & Check out an item of the store\\
-Preconditions & \todo{}\\
-Trigger & Customer wants to obtain an item or items\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
+Preconditions & Clerk is logged in and the customer is a member\\
+Trigger & A member wants to rent.\\
+Main flow & 1. Clerk selects the member. 2. System checks eligibility («include»). 3. Clerk selects an available copy. 4. System calculates price and due date. 5. Clerk confirms. 6. System saves the loan and marks the copy as rented.\\
+Exceptions & The member is inactive, has unpaid fees or has reached the loan limit, or the copy is unavailable.\\
+Postconditions & An open loan exists.\\
 Related requirements & FR-05, FR-06, FR-07\\
 \bottomrule
 \end{tabularx}
@@ -320,13 +321,11 @@ Related requirements & FR-05, FR-06, FR-07\\
 \midrule
 Actor(s) & Clerk\\
 Goal & title\\
-Preconditions & \todo{}\\
-Trigger & Customer wants to return an item\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
+Preconditions & An open loan exists.\\
+Trigger & A member brings an item back.\\
+Main flow & 1. Clerk identifies the copy. 2. System finds the loan. 3. Clerk confirms the return. 4. System closes the loan and marks the copy as available.\\
+Alternative flows & If overdue, calculate the late fee («extend»). If the title is reserved, alert the clerk.\\
+Exceptions & No open loan is found.\\
 Related requirements & FR-08, FR-09\\
 \bottomrule
 \end{tabularx}
@@ -337,69 +336,13 @@ Related requirements & FR-08, FR-09\\
 \textbf{Field} & \textbf{Description}\\
 \midrule
 Actor(s) & Clerk, Manager\\
-Goal & \todo{}\\
-Preconditions & \todo{}\\
-Trigger & \todo{}\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
-Related requirements & \todo{FR-IDs}\\
-\bottomrule
-\end{tabularx}
-
-\subsubsection{UC-06: Reserve a title that is currently out}
-\begin{tabularx}{\textwidth}{@{}l X@{}}
-\toprule
-\textbf{Field} & \textbf{Description}\\
-\midrule
-Actor(s) & Customer\\
-Goal & \todo{}\\
-Preconditions & \todo{}\\
-Trigger & \todo{}\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
-Related requirements & \todo{FR-IDs}\\
-\bottomrule
-\end{tabularx}
-
-\subsubsection{UC-07: View own loans and due dates}
-\begin{tabularx}{\textwidth}{@{}l X@{}}
-\toprule
-\textbf{Field} & \textbf{Description}\\
-\midrule
-Actor(s) & Customer\\
-Goal & \todo{}\\
-Preconditions & \todo{}\\
-Trigger & \todo{}\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
-Related requirements & \todo{FR-IDs}\\
-\bottomrule
-\end{tabularx}
-
-\subsubsection{UC-08: Manager report}
-\begin{tabularx}{\textwidth}{@{}l X@{}}
-\toprule
-\textbf{Field} & \textbf{Description}\\
-\midrule
-Actor(s) & Manager\\
-Goal & \todo{}\\
-Preconditions & \todo{}\\
-Trigger & \todo{}\\
-Main flow & \todo{numbered steps}\\
-Alternative flows & \todo{}\\
-Exceptions & \todo{e.g.\ member has unpaid fees}\\
-Postconditions & \todo{}\\
-Business rules & \todo{reference the decision table}\\
-Related requirements & \todo{FR-IDs}\\
+Goal & Manage titles and copies\\
+Preconditions & Staff member is logged in\\
+Trigger & New stock arrives, or a copy is lost or damaged.\\
+Main flow & 1. Clerk searches for the title. 2. Adds or edits it and its copies. 3. System saves the changes.\\
+Alternative flows & Retire a copy\\
+Exceptions & A rented copy that is damaged must be returned before it is retired.\\
+Related requirements & FR-11, FR-12\\
 \bottomrule
 \end{tabularx}
 
@@ -411,7 +354,9 @@ Related requirements & \todo{FR-IDs}\\
 \endhead
 US-01 & As a clerk, I want to check out a DVD to a member so that the loan and due date are recorded. &
   \textbf{Given} a member in good standing and an available copy, \textbf{when} I confirm the checkout, \textbf{then} the loan is saved with the correct due date and the copy becomes unavailable.\\
-US-02 & \todo{} & \todo{Given / When / Then}\\
+US-02 & As a clerk, I want to record the return of a copy so that it becomes available again and any late fee is charged. &
+  \textbf{Given} an open loan that is 3 days overdue, \textbf{when} I confirm the return, \textbf{then} the loan is closed, the copy becomes available and an unpaid late fee is recorded according to the late fee decision table.\newline
+  \textbf{Given} an open loan that is not overdue, \textbf{when} I confirm the return, \textbf{then} the loan is closed, the copy becomes available and no fee is recorded.\\
 \bottomrule
 \caption{User stories}
 \end{longtable}
@@ -423,58 +368,114 @@ US-02 & \todo{} & \todo{Given / When / Then}\\
 \section{Part 2 -- Modelling}
 
 \subsection{BPMN Process 1: Renting an Item}
-\subsubsection{AS-IS (current process)}
-\figplaceholder{Insert AS-IS BPMN diagram with problems highlighted}{Process 1, AS-IS}
+\subsubsection{AS-IS }
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{BPMN ASIS_1.drawio.png}
+  \caption{Process 1, AS-IS}
+\end{figure}
 
 \begin{table}[H]
 \centering
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
-\textbf{Problem ID} & \textbf{Description and where it appears in the diagram}\\
+\textbf{Problem ID} & \textbf{Description}\\
 \midrule
-P1 & \todo{}\\
-P2 & \todo{}\\
+P1 & no stock visibility\\
+P2 & slow card search\\
+P3 & unreliable eligibility check\\
+P4 & incomplete or illegible entries\\
 \bottomrule
 \end{tabularx}
 \caption{Problems identified in the AS-IS rental process}
 \end{table}
 
-\subsubsection{TO-BE (new process)}
-\figplaceholder{Insert TO-BE BPMN diagram}{Process 1, TO-BE}
-
-\textbf{What changes and which problem it solves:}
-\begin{itemize}[noitemsep]
-  \item \todo{Change 1 $\rightarrow$ solves P1}
-  \item \todo{Change 2 $\rightarrow$ solves P2}
-\end{itemize}
+\subsubsection{TO-BE }
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{BPMN TOBE_1.drawio.png}
+  \caption{Process 1, TO-BE}
+\end{figure}
 
 \subsection{BPMN Process 2: Returning an Item}
 \subsubsection{AS-IS}
-\figplaceholder{Insert AS-IS BPMN diagram}{Process 2, AS-IS}
-\subsubsection{TO-BE}
-\figplaceholder{Insert TO-BE BPMN diagram}{Process 2, TO-BE}
-\todo{List the changes and the problems they solve.}
-
-\subsection{Context Diagram}
-\figplaceholder{Insert context diagram}{Context diagram}
-
-\subsection{DFD Level 0}
-\figplaceholder{Insert DFD level 0}{Data flow diagram, level 0}
-
-\subsubsection{Balancing check}
-Every flow on the context diagram must appear in DFD level 0, and vice versa.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{BPMN ASIS_2.drawio.png}
+  \caption{Process 2, AS-IS}
+\end{figure}
 
 \begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
-\textbf{Flow} & \textbf{In context diagram} & \textbf{In DFD 0} & \textbf{Notes}\\
+\textbf{Problem ID} & \textbf{Description}\\
 \midrule
-\todo{} & Yes/No & Yes/No & \\
+P1 & slow search\\
+P2 & inconsistent and disputed fees\\
+P3 & unpaid fees easily missed\\
 \bottomrule
 \end{tabularx}
-\caption{Balance between context diagram and DFD 0}
+\caption{Problems identified in the AS-IS returning process}
 \end{table}
+
+\subsubsection{TO-BE}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{BPMN TOBE_2.drawio.png}
+  \caption{Process 2, TO-BE}
+\end{figure}
+
+\subsection{Context Diagram}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Context Diagram.drawio.png}
+  \caption{Context diagram}
+\end{figure}
+
+\subsection{DFD Level 0}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{DFD.drawio.png}
+  \caption{Data flow diagram, level 0}
+\end{figure}
+
+\subsubsection{Balancing check}
+
+\begin{longtable}{@{}p{8.2cm} c c l@{}}
+\toprule
+\textbf{Flow} & \textbf{Context} & \textbf{DFD 0} & \textbf{Process}\\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\textit{Customer $\rightarrow$ System}}\\
+Reservation request & Yes & Yes & 1\\
+Loan enquiry & Yes & Yes & 2\\
+Search criteria & Yes & Yes & 3\\
+\multicolumn{4}{@{}l}{\textit{System $\rightarrow$ Customer}}\\
+Reservation confirmation & Yes & Yes & 1\\
+Loans, due dates, fees & Yes & Yes & 2\\
+Title availability & Yes & Yes & 3\\
+\multicolumn{4}{@{}l}{\textit{Clerk $\rightarrow$ System}}\\
+Search criteria & Yes & Yes & 3\\
+Member details & Yes & Yes & 4\\
+Member and copy ID & Yes & Yes & 5\\
+Returned copy ID & Yes & Yes & 6\\
+Fee payment & Yes & Yes & 6\\
+Title and copy data & Yes & Yes & 7\\
+\multicolumn{4}{@{}l}{\textit{System $\rightarrow$ Clerk}}\\
+Title availability & Yes & Yes & 3\\
+Member confirmation & Yes & Yes & 4\\
+Receipt or rejection & Yes & Yes & 5\\
+Late fee, reservation alert & Yes & Yes & 6\\
+Update confirmation & Yes & Yes & 7\\
+\multicolumn{4}{@{}l}{\textit{Manager $\leftrightarrow$ System}}\\
+Report period (to system) & Yes & Yes & 8\\
+Rentals and revenue report (from system) & Yes & Yes & 8\\
+\bottomrule
+\caption{Balance between context diagram and DFD 0}
+\end{longtable}
+
+All 19 external flows appear in both diagrams, so they are balanced. The data stores appear only in DFD level 0 because they are internal to the system.
 
 \subsection{Process Logic}
 \subsubsection{Decision table: [Name, e.g.\ Loan eligibility]}
