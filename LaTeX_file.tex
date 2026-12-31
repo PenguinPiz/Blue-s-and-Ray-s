@@ -176,9 +176,9 @@ Owner / manager & Wants fewer lost items and fee disputes, up-to-date stock info
 \toprule
 \textbf{Source} & \textbf{Description} & \textbf{Requirements derived}\\
 \midrule
-Similar systems & \todo{} Comparison of existing rental and lending systems (e.g. library lending software, rental-shop applications) to see which functions they offer & FR-01, 02, 06, 08, 13\\
-Public information &\todo{} Publicly available rental policies of video and game rental shops on loan periods, late fees and membership rules. & FR-05, 07, 09\\
-Own experience & \todo{}Our experience as customers of libraries, rental services and similar shops, and the assumed shop scenario above. & FR-03, 04, 10, 11, 12, 14 to 19\\
+Similar systems & Comparison of existing rental and lending systems (e.g. library lending software, rental-shop applications) to see which functions they offer & FR-01, 02, 06, 08, 13\\
+Public information & Publicly available rental policies of video and game rental shops on loan periods, late fees and membership rules. & FR-05, 07, 09\\
+Own experience & Our experience as customers of libraries, rental services and similar shops, and the assumed shop scenario above. & FR-03, 04, 10, 11, 12, 14 to 19\\
 \bottomrule
 \end{tabularx}
 \caption{Requirement sources}
@@ -478,8 +478,7 @@ Rentals and revenue report (from system) & Yes & Yes & 8\\
 All 19 external flows appear in both diagrams, so they are balanced. The data stores appear only in DFD level 0 because they are internal to the system.
 
 \subsection{Process Logic}
-\subsubsection{Decision table: [Name, e.g.\ Loan eligibility]}
-\textbf{Full decision table} (all condition combinations):
+\subsubsection{Decision table: Loan eligibility}
 
 \begin{table}[H]
 \centering
@@ -494,14 +493,15 @@ Loans $<$ limit? & Y & N & Y & N & Y & N & Y & N\\
 \midrule
 \multicolumn{9}{@{}l}{\textit{Actions}}\\
 Allow loan & & & X & & & & & \\
-Reject: unpaid fees & X & X & & & & & & \\
-\todo{\ldots} & & & & & & & & \\
+Reject: inactive membership & & & & & X & X & X & X \\
+Reject: unpaid fees & X & X & & & X & X & & \\
+Reject: loan limit reached & & X & & X & & X & & X \\
 \bottomrule
 \end{tabular}
 \caption{Full decision table (example layout; replace with your rules)}
 \end{table}
 
-\textbf{Simplified decision table} (after merging rules with the same action, using ``--'' for irrelevant conditions):
+\textbf{Simplified decision table}:
 
 \begin{table}[H]
 \centering
@@ -534,10 +534,12 @@ END IF
 \end{lstlisting}
 
 \subsubsection{Same logic as a decision tree}
-\figplaceholder{Insert decision tree (draw.io)}{Decision tree for loan eligibility}
 
-\subsubsection{Additional decision tables (optional)}
-\todo{Rental price and period (media type $\times$ new release/catalogue $\times$ tier); late fee (days overdue $\times$ media type, with cap).}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{decision_tree.drawio.png}
+  \caption{Decision tree for loan eligibility}
+\end{figure}
 
 % =====================================================================
 % PART 3 - DESIGN AND PROJECT MANAGEMENT
