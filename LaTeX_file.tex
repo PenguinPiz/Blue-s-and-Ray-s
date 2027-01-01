@@ -596,7 +596,13 @@ END IF
 \end{figure}
 
 \subsubsection{User flow}
-\todo{Describe the flow that the clickable prototype connects, e.g.\ Search $\rightarrow$ Select member $\rightarrow$ Checkout $\rightarrow$ Receipt.}
+Catalogue $\rightarrow$ Search $\rightarrow$ Select copie or copies $\rightarrow$ Reserve title \\
+Members $\rightarrow$ Find Member or New Member $\rightarrow$ Save Member or suspend \\
+Checkout $\rightarrow$ Set Member $\rightarrow$ Set title copy $\rightarrow$ Confirm Checkout or Cancel \\
+Return $\rightarrow$ Search copy ID $\rightarrow$ Open loan $\rightarrow$ Confirm payment \\
+Return $\rightarrow$ Search copy ID $\rightarrow$ late fee $\rightarrow$ Record payment or Pay later \\
+Manage titles $\rightarrow$ Search titles $\rightarrow$ Title $\rightarrow$ Save changes \\
+Manage titles $\rightarrow$ Search titles $\rightarrow$ Copies $\rightarrow$ Add copy \\
 
 \subsubsection{Usability justification}
 \begin{table}[H]
@@ -626,7 +632,8 @@ Title & title\_id, name, media\_type, genre, release\_date, is\_new\_release\\
 Copy & copy\_id, title\_id, condition, status\\
 Loan & loan\_id, member\_id, copy\_id, loan\_date, due\_date, return\_date\\
 Fee & fee\_id, loan\_id, amount, paid\\
-\todo{Reservation, Staff, \ldots} & \todo{}\\
+Staff & Staff\_id, name, phone, email,\\
+Reservation & member\_id, title\_id, copy\_id, condition, Expected\_bsck, Availability \\
 \bottomrule
 \end{tabularx}
 \caption{Data catalogue (example; adapt to your design)}
@@ -642,11 +649,11 @@ Fee & fee\_id, loan\_id, amount, paid\\
 \toprule
 \textbf{Item} & \textbf{Amount (EUR)} & \textbf{Source / justification}\\
 \midrule
-Development cost & \todo{} & \todo{}\\
-Hardware / hosting & \todo{} & \todo{}\\
-Annual maintenance & \todo{} & \todo{}\\
-Annual savings / extra revenue & \todo{} & \todo{}\\
-Discount rate & \todo{\%} & \todo{}\\
+Development cost & \lt 3.99-2,300/month \texteuro & \url{https://www.hostinger.com/tutorials/ecommerce-website-cost/?utm_source=google&utm_medium=cpc&utm_id=12231291749&utm_campaign=Generic-Tutorials-DSA-t1|NT:Se|LO:Other-EU&utm_term=&utm_content=749448086626&matchtype=&targetid=dsa-2419438954478&extensionid=&gad_source=1&gad_campaignid=12231291749&gclid=Cj0KCQiAut3ZBhDrARIsAKkrg67cQJVT5jE9L0ZKydUioY2KsiT5YtV0fJOY7f0QWyEehzqR6HTAvgcaAl_2EALw_wcB} \\
+Hardware / hosting & \leg 143 \texteuro & \url{https://www.masterpromo.gr/en/blog/how-much-does-an-eshop-cost-in-the-first-year/}\\
+Annual maintenance & 19 \texteuro per year & \url{https://www.shopify.com/gr/pricing}\\
+Annual savings / extra revenue & \todo{need order per month} & \todo{}\\
+Discount rate & Up to 3{\%} cashback & \url{https://www.shopify.com/gr/pricing}\\
 \bottomrule
 \end{tabularx}
 \caption{Cost and benefit assumptions}
